@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d6b63" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="description" content="Temukan dan pesan pengalaman traveling terbaik di Indonesia." />
+    <title>NusaGo - Jelajah Indonesia</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a class="brand" href="#" aria-label="NusaGo beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M16 3.5c-7 0-12.5 5.2-12.5 12.1C3.5 23.4 16 28.5 16 28.5s12.5-5.1 12.5-12.9C28.5 8.7 23 3.5 16 3.5Zm0 17.2a5.2 5.2 0 1 1 0-10.4 5.2 5.2 0 0 1 0 10.4Z"/></svg>
+        </span>
+        <span>Nusa<span>Go</span></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navigasi utama">
+        <a class="active" href="#beranda">Beranda</a>
+        <a href="#destinasi">Destinasi</a>
+        <a href="#perjalanan">Perjalanan</a>
+        <a href="#tentang">Tentang</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" aria-label="Notifikasi">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
+        </button>
+        <button class="avatar" aria-label="Profil pengguna">AR</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="beranda">
+        <div class="hero-copy">
+          <p class="eyebrow">Eksplorasi Nusantara</p>
+          <h1>Temukan perjalanan <span>tak terlupakan</span></h1>
+          <p class="hero-description">Cari destinasi impian, rancang perjalanan, dan ciptakan cerita indah di setiap tujuan.</p>
+        </div>
+
+        <div class="search-card" role="search">
+          <label class="search-field">
+            <span class="field-icon">
+              <svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            </span>
+            <span class="field-copy"><small>Tujuan</small><input id="destinationInput" type="text" value="" placeholder="Mau pergi ke mana?" /></span>
+          </label>
+          <label class="search-field">
+            <span class="field-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+            </span>
+            <span class="field-copy"><small>Tanggal</small><input id="dateInput" type="date" /></span>
+          </label>
+          <button class="traveler-field" id="travelerButton" type="button">
+            <span class="field-icon">
+              <svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 7 0 0 1 14 0v2M16 3.2a4 4 0 0 1 0 7.6M18 14a6 6 0 0 1 4 5.7V21"/></svg>
+            </span>
+            <span class="field-copy"><small>Penumpang</small><strong id="travelerCount">2 Orang</strong></span>
+            <svg class="chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>
+          </button>
+          <button class="search-button" id="searchButton" type="button" aria-label="Cari perjalanan">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <span>Cari</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="content" id="destinasi">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Pilihan favorit</p>
+            <h2>Destinasi populer</h2>
+          </div>
+          <button class="text-button" type="button" id="showAll">Lihat semua <span>→</span></button>
+        </div>
+        <div class="destination-grid" id="destinationGrid"></div>
+      </section>
+
+      <section class="experience-section" id="perjalanan">
+        <div class="experience-copy">
+          <p class="eyebrow">Pengalaman pilihan</p>
+          <h2>Satu tujuan, <span>seribu cerita</span></h2>
+          <p>Pilih aktivitas seru yang dirancang khusus untuk menjadikan perjalananmu lebih bermakna.</p>
+          <button class="outline-button" id="exploreButton" type="button">Jelajahi pengalaman</button>
+        </div>
+        <div class="experience-card">
+          <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=85" alt="Pura di Bali" />
+          <div class="experience-overlay">
+            <span class="tag">Paling diminati</span>
+            <h3>Keajaiban Bali</h3>
+            <p>Rasakan budaya, alam, dan ketenangan pulau dewata.</p>
+            <button type="button" class="round-button" aria-label="Lihat Keajaiban Bali">→</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navigasi aplikasi">
+      <a class="active" href="#beranda">
+        <svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg>
+        <span>Beranda</span>
+      </a>
+      <a href="#destinasi">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg>
+        <span>Eksplor</span>
+      </a>
+      <a href="#perjalanan">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+        <span>Perjalanan</span>
+      </a>
+      <a href="#profil">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>
+        <span>Profil</span>
+      </a>
+    </nav>
+
+    <div class="modal-backdrop" id="travelerModal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="travelerTitle">
+        <div class="modal-header">
+          <h3 id="travelerTitle">Jumlah penumpang</h3>
+          <button type="button" class="modal-close" aria-label="Tutup">×</button>
+        </div>
+        <div class="counter-row">
+          <div><strong>Penumpang</strong><small>Usia 12 tahun ke atas</small></div>
+          <div class="counter">
+            <button type="button" id="travelerMinus" aria-label="Kurangi">−</button>
+            <strong id="travelerModalCount">2</strong>
+            <button type="button" id="travelerPlus" aria-label="Tambah">+</button>
+          </div>
+        </div>
+
+        <div class="modal-backdrop" id="detailModal" hidden>
+          <div class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+            <button type="button" class="detail-close" aria-label="Tutup">×</button>
+            <img id="detailImage" src="" alt="" />
+            <div class="detail-content">
+              <div class="detail-heading">
+                <div>
+                  <p class="eyebrow" id="detailLocation"></p>
+                  <h3 id="detailTitle"></h3>
+                </div>
+                <strong id="detailRating"></strong>
+              </div>
+              <p id="detailDescription"></p>
+              <div class="detail-meta">
+                <div><small>Mulai dari</small><strong id="detailPrice"></strong></div>
+                <button type="button" class="primary-button" id="bookButton">Pesan perjalanan</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="primary-button" id="travelerDone">Selesai</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
