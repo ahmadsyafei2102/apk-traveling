@@ -16,23 +16,28 @@ body {
   color: var(--ink);
   background: var(--cream);
   font-family: "DM Sans", sans-serif;
+  line-height: 1.5;
 }
 body.modal-open { overflow: hidden; }
 button, input { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
+button { transition: background-color .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease; }
 button:focus-visible, input:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   outline: 3px solid rgba(232,164,71,.55);
   outline-offset: 3px;
 }
 .header {
-  height: 82px;
+  height: 76px;
   padding: 0 5.5%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(247, 246, 241, 0.96);
-  position: relative;
+  background: rgba(247, 246, 241, .94);
+  border-bottom: 1px solid rgba(23, 51, 47, .06);
+  position: sticky;
+  top: 0;
   z-index: 20;
+  backdrop-filter: blur(14px);
 }
 .brand {
   display: flex;
@@ -98,9 +103,9 @@ button:focus-visible, input:focus-visible, a:focus-visible, [tabindex]:focus-vis
 }
 
 .hero {
-  min-height: 520px;
+  min-height: 510px;
   position: relative;
-  padding: 62px 5.5% 130px;
+  padding: clamp(54px, 7vw, 82px) 5.5% 130px;
   overflow: visible;
   background:
     linear-gradient(90deg, rgba(8, 72, 65, 0.93) 0%, rgba(8, 72, 65, 0.76) 44%, rgba(8, 72, 65, 0.08) 74%),
@@ -118,8 +123,8 @@ button:focus-visible, input:focus-visible, a:focus-visible, [tabindex]:focus-vis
 .hero h1 {
   max-width: 580px;
   margin: 0;
-  font: 800 58px/1.08 "Manrope", sans-serif;
-  letter-spacing: -2.5px;
+  font: 800 clamp(42px, 5vw, 62px)/1.08 "Manrope", sans-serif;
+  letter-spacing: -.045em;
 }
 .hero h1 span, .experience-copy h2 span { color: #f1b75d; }
 .hero-description {
@@ -131,12 +136,12 @@ button:focus-visible, input:focus-visible, a:focus-visible, [tabindex]:focus-vis
 }
 .search-card {
   position: absolute;
-  left: 5.5%;
-  right: 5.5%;
+  left: max(5.5%, calc((100% - 1440px) / 2));
+  right: max(5.5%, calc((100% - 1440px) / 2));
   bottom: -43px;
   min-height: 86px;
   display: grid;
-  grid-template-columns: 1.35fr 1fr 1fr 76px;
+  grid-template-columns: minmax(230px, 1.35fr) minmax(190px, 1fr) minmax(190px, 1fr) 76px;
   align-items: center;
   padding: 10px;
   border-radius: 18px;
@@ -199,7 +204,11 @@ button:focus-visible, input:focus-visible, a:focus-visible, [tabindex]:focus-vis
 .search-button:hover { background: var(--teal-dark); transform: translateY(-1px); }
 .search-button svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
 
-.content { padding: 112px 5.5% 70px; }
+.content {
+  width: min(100%, 1600px);
+  margin: 0 auto;
+  padding: 112px 5.5% 70px;
+}
 .section-heading {
   display: flex;
   align-items: end;
@@ -208,7 +217,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, [tabindex]:focus-vis
 }
 .section-heading h2, .experience-copy h2 {
   margin: 0;
-  font: 800 34px "Manrope", sans-serif;
+  font: 800 clamp(29px, 3vw, 36px)/1.2 "Manrope", sans-serif;
   letter-spacing: -1px;
 }
 .text-button {
@@ -226,12 +235,13 @@ button:focus-visible, input:focus-visible, a:focus-visible, [tabindex]:focus-vis
 }
 .destination-card {
   position: relative;
-  min-height: 390px;
+  min-height: clamp(300px, 27vw, 370px);
   overflow: hidden;
   border-radius: 20px;
   background: #ddd;
   cursor: pointer;
   box-shadow: 0 8px 24px rgba(23,51,47,.06);
+  isolation: isolate;
 }
 .destination-card img {
   width: 100%;
@@ -241,6 +251,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, [tabindex]:focus-vis
   transition: transform .45s ease;
 }
 .destination-card:hover img { transform: scale(1.04); }
+.destination-card:focus-visible { outline-offset: 5px; }
 .destination-card::after {
   content: "";
   position: absolute;
@@ -286,7 +297,8 @@ button:focus-visible, input:focus-visible, a:focus-visible, [tabindex]:focus-vis
 .favorite.active svg { fill: #e65f69; stroke: #e65f69; }
 
 .experience-section {
-  margin: 20px 5.5% 90px;
+  width: min(89%, 1440px);
+  margin: 20px auto 90px;
   min-height: 430px;
   border-radius: 28px;
   background: #e7eeea;
@@ -345,6 +357,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, [tabindex]:focus-vis
   backdrop-filter: blur(4px);
 }
 .modal-backdrop[hidden] { display: none; }
+.detail-backdrop { z-index: 110; }
 .modal {
   width: min(420px, 100%);
   border-radius: 20px;
@@ -419,7 +432,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, [tabindex]:focus-vis
   .header { height:72px; }
   .desktop-nav { display:none; }
   .hero { min-height:500px; padding:52px 24px 180px; }
-  .hero h1 { font-size:44px; }
+  .hero h1 { font-size:clamp(40px, 7vw, 50px); }
   .search-card { left:24px; right:24px; bottom:-120px; grid-template-columns:1fr 1fr 64px; }
   .search-field { padding:8px 12px; }
   .traveler-field { grid-column:1/3; border-right:0; border-top:1px solid var(--line); }
@@ -427,8 +440,8 @@ button:focus-visible, input:focus-visible, a:focus-visible, [tabindex]:focus-vis
   .search-button span { display:none; }
   .content { padding:155px 24px 50px; }
   .destination-grid { grid-template-columns:repeat(2,1fr); }
-  .destination-card { min-height:360px; }
-  .experience-section { margin:20px 24px 100px; grid-template-columns:1fr; }
+  .destination-card { min-height:340px; }
+  .experience-section { width:auto; margin:20px 24px 100px; grid-template-columns:1fr; }
   .experience-copy { padding:42px 36px; }
   .experience-card { height:360px; }
 }
@@ -453,7 +466,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, [tabindex]:focus-vis
   .section-heading h2, .experience-copy h2 { font-size:27px; }
   .text-button { font-size:13px; }
   .destination-grid { display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-18px;padding-right:18px;gap:12px; }
-  .destination-card { min-width:78vw;min-height:390px;scroll-snap-align:start; }
+  .destination-card { min-width:78vw;min-height:360px;scroll-snap-align:start; }
   .experience-section { margin:10px 18px 30px; }
   .experience-copy { padding:34px 24px 24px; }
   .experience-card { height:300px;margin:12px; }
@@ -480,4 +493,13 @@ button:focus-visible, input:focus-visible, a:focus-visible, [tabindex]:focus-vis
   .detail-meta { grid-template-columns:1fr; }
   .detail-meta .primary-button { height:52px; }
   .toast { bottom:84px; white-space:normal;text-align:center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

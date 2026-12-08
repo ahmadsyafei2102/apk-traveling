@@ -112,13 +112,13 @@ function openDetail(name) {
   document.querySelector("#detailPrice").textContent = item.price;
   detailModal.dataset.destination = item.name;
   detailModal.hidden = false;
-  document.body.classList.add("modal-open");
+  syncModalState();
   document.querySelector(".detail-close").focus();
 }
 
 function closeDetail() {
   detailModal.hidden = true;
-  document.body.classList.remove("modal-open");
+  syncModalState();
 }
 document.querySelector(".detail-close").addEventListener("click", closeDetail);
 detailModal.addEventListener("click", (event) => {
@@ -139,13 +139,23 @@ dateInput.value = localToday;
 const modal = document.querySelector("#travelerModal");
 let travelerCount = 2;
 
+function syncModalState() {
+  document.body.classList.toggle("modal-open", !detailModal.hidden || !modal.hidden);
+}
+
+function closeTravelerModal() {
+  modal.hidden = true;
+  syncModalState();
+}
+
 document.querySelector("#travelerButton").addEventListener("click", () => {
   modal.hidden = false;
   document.querySelector("#travelerModalCount").textContent = travelerCount;
+  syncModalState();
 });
-document.querySelector(".modal-close").addEventListener("click", () => modal.hidden = true);
+document.querySelector(".modal-close").addEventListener("click", closeTravelerModal);
 modal.addEventListener("click", (event) => {
-  if (event.target === modal) modal.hidden = true;
+  if (event.target === modal) closeTravelerModal();
 });
 document.querySelector("#travelerMinus").addEventListener("click", () => {
   travelerCount = Math.max(1, travelerCount - 1);
@@ -157,7 +167,7 @@ document.querySelector("#travelerPlus").addEventListener("click", () => {
 });
 document.querySelector("#travelerDone").addEventListener("click", () => {
   document.querySelector("#travelerCount").textContent = `${travelerCount} Orang`;
-  modal.hidden = true;
+  closeTravelerModal();
 });
 
 document.querySelector("#searchButton").addEventListener("click", () => {
@@ -191,7 +201,7 @@ document.querySelector(".brand").addEventListener("click", () => window.scrollTo
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     if (!detailModal.hidden) closeDetail();
-    if (!modal.hidden) modal.hidden = true;
+    if (!modal.hidden) closeTravelerModal();
   }
 });
 
